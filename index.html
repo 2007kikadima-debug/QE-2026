@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HabitFlow - Трекер звичок</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div>
+                <h1>HabitFlow</h1>
+                <p class="stat-label">Твій шлях до продуктивності</p>
+            </div>
+            <button id="reset-btn" class="btn btn-ghost">Скинути дані</button>
+        </header>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <span id="total-habits" class="stat-value">0</span>
+                <span class="stat-label">Всього звичок</span>
+            </div>
+            <div class="stat-card">
+                <span id="avg-progress" class="stat-value">0%</span>
+                <span class="stat-label">Прогрес за сьогодні</span>
+            </div>
+            <div class="stat-card">
+                <span id="best-streak" class="stat-value">0</span>
+                <span class="stat-label">Найкраща серія</span>
+            </div>
+        </section>
+
+        <div class="controls">
+            <div class="search-wrapper">
+                <input type="text" id="search-input" placeholder="Пошук звичок...">
+            </div>
+            <select id="filter-select" class="btn btn-ghost" style="padding: 0.75rem;">
+                <option value="all">Всі звички</option>
+                <option value="completed">Виконані сьогодні</option>
+                <option value="pending">Залишилося</option>
+            </select>
+            <button id="add-habit-btn" class="btn btn-primary">
+                <span>+</span> Нова звичка
+            </button>
+        </div>
+
+        <div id="habit-list" class="habit-list">
+            <!-- Habits will be rendered here -->
+            <div class="empty-state">
+                <p>У вас ще немає звичок. Створіть першу!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Modal -->
+    <div id="habit-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h2 id="modal-title" style="margin-bottom: 1.5rem;">Створити звичку</h2>
+            <form id="habit-form">
+                <input type="hidden" id="habit-id">
+                <div class="form-group">
+                    <label for="habit-name">Назва звички</label>
+                    <input type="text" id="habit-name" placeholder="Наприклад: Ранкова йога" required minlength="3">
+                    <p id="name-error" class="error-msg">Назва вже існує або занадто коротка</p>
+                </div>
+                <div style="display: flex; gap: 1rem; justify-content: flex-end; margin-top: 2rem;">
+                    <button type="button" id="close-modal" class="btn btn-ghost">Скасувати</button>
+                    <button type="submit" class="btn btn-primary">Зберегти</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="src/app.js"></script>
+</body>
+</html>
